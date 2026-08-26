@@ -1,5 +1,127 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/Screenshot 2026-08-26 150811.png';
+import heroPhoto from '../assets/hero-photo.jpg';
+import huskyPhoto from '../assets/pexels-yaroslav-shuraev-9632122.jpg';
+import fluffyPhoto from '../assets/pexels-akshay-s-1243594686-30961613.jpg';
+import chihuahuaPhoto from '../assets/pexels-brenocardosofotografia-8530860.jpg';
 
+const phoneDisplay = '(864) 554-5525';
+const phoneHref = 'tel:+18645545525';
+const facebookHref = 'https://www.facebook.com/KatysPamperedPaws/';
+const year = new Date().getFullYear();
+
+const dogPricing = [
+	{
+		title: 'Poodles & Doodles',
+		tiers: [
+			{
+				name: 'Bath',
+				note: 'Bath, blow dry, and brush out',
+				prices: [
+					['Up to 15 lbs', '$25'],
+					['16–35 lbs', '$30'],
+					['36–50 lbs', '$35'],
+					['51–75 lbs', '$45'],
+					['76 lbs and up', '$55'],
+				],
+			},
+			{
+				name: 'Full Groom',
+				note: 'Bath, blow dry, brush out, and haircut',
+				prices: [
+					['Up to 15 lbs', '$55'],
+					['16–35 lbs', '$60'],
+					['36–50 lbs', '$65'],
+					['51–75 lbs', '$80'],
+					['76 lbs and up', '$90'],
+				],
+			},
+		],
+	},
+	{
+		title: 'Other Breeds',
+		tiers: [
+			{
+				name: 'Bath',
+				note: 'Bath, blow dry, and brush out',
+				prices: [
+					['Up to 15 lbs', '$20'],
+					['16–35 lbs', '$25'],
+					['36–50 lbs', '$30'],
+					['51–75 lbs', '$40'],
+					['76 lbs and up', '$50'],
+				],
+			},
+			{
+				name: 'Full Groom',
+				note: 'Bath, blow dry, brush out, and haircut',
+				prices: [
+					['Up to 15 lbs', '$50'],
+					['16–35 lbs', '$55'],
+					['36–50 lbs', '$60'],
+					['51–75 lbs', '$70'],
+					['76 lbs and up', '$80'],
+				],
+			},
+		],
+	},
+];
+
+const catPricing = [
+	['Bath', 'Bath, dry, and brush out', '$40'],
+	['Bath and Trim', 'Bath, dry, brush out, light haircut, and sanitary', '$60'],
+	['Nails', '', '$5'],
+];
+
+const addOns = [
+	{
+		title: 'Face, Feet & Sanitary',
+		items: [
+			['Up to 50 lbs', '$15'],
+			['51 lbs and up', '$20'],
+		],
+	},
+	{
+		title: 'De-shed Treatment',
+		items: [
+			['Up to 50 lbs', '$20'],
+			['51 lbs and up', '$30'],
+		],
+	},
+	{
+		title: 'Bathing Treatments',
+		items: [
+			['Flea & tick', '$5'],
+			['Medicated', '$5'],
+		],
+	},
+	{
+		title: 'Extras',
+		items: [
+			['Teeth brush', '$5'],
+			['Ear pluck', '$5'],
+			['Nail clip', '$5'],
+			['Nail grind', '$5'],
+		],
+	},
+];
+
+const payments = ['Cash', 'Check', 'Visa', 'Mastercard', 'Discover', 'CashApp', 'Venmo'];
+
+const gallery = [
+	{ src: heroPhoto, alt: 'Groomer trimming the leg fur of a golden retriever on a grooming table' },
+	{ src: chihuahuaPhoto, alt: 'A long-haired chihuahua wearing a bow tie after a grooming session' },
+	{ src: huskyPhoto, alt: 'A husky getting brushed and de-shedded' },
+	{ src: fluffyPhoto, alt: 'A small fluffy white dog being held after a bath' },
+];
+
+const navLinks = [
+	{ href: '#about', label: 'About' },
+	{ href: '#services', label: 'Services' },
+	{ href: '#gallery', label: 'Gallery' },
+	{ href: '#contact', label: 'Contact' },
+];
 ---
 
 <html lang="en">
@@ -7,11 +129,983 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta
+			name="description"
+			content="Katy's Pampered Paws offers gentle, professional dog and cat grooming in Seneca, SC. Call (864) 554-5525 to schedule your pet's next spa day."
+		/>
+		<title>Katy's Pampered Paws | Dog & Cat Grooming in Seneca, SC</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="brand" href="#top">
+					<Image src={logo} alt="Katy's Pampered Paws logo" width={44} height={44} class="brand-mark" />
+					<span class="brand-name">Katy's Pampered Paws</span>
+				</a>
+
+				<input type="checkbox" id="nav-toggle" class="nav-toggle-input" />
+				<label for="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+					<span></span>
+					<span></span>
+					<span></span>
+				</label>
+
+				<nav class="site-nav" aria-label="Primary">
+					{navLinks.map((link) => (
+						<a href={link.href}>{link.label}</a>
+					))}
+					<a class="btn btn-primary btn-sm" href={phoneHref}>Call {phoneDisplay}</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<section class="hero" id="top">
+				<div class="hero-media">
+					<Image src={heroPhoto} alt="" role="presentation" width={1600} height={1000} />
+					<div class="hero-overlay"></div>
+				</div>
+				<div class="wrap hero-content">
+					<p class="eyebrow">Seneca, South Carolina</p>
+					<h1>Modern, gentle grooming for your best friend</h1>
+					<p class="hero-lede">
+						From bath-and-brush refreshers to full breed-standard haircuts, Katy's Pampered Paws
+						treats every dog and cat like family &mdash; with a calm hand and an eye for detail.
+					</p>
+					<div class="hero-actions">
+						<a class="btn btn-accent btn-lg" href={phoneHref}>Call to Book</a>
+						<a class="btn btn-ghost btn-lg" href={facebookHref} target="_blank" rel="noopener noreferrer">
+							Message on Facebook
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="strip">
+				<div class="wrap strip-inner">
+					<div class="strip-item"><span class="strip-icon">📍</span> Seneca, SC</div>
+					<div class="strip-item"><span class="strip-icon">🐾</span> Dogs &amp; Cats, All Breeds</div>
+					<div class="strip-item"><span class="strip-icon">📅</span> By Appointment</div>
+					<div class="strip-item"><span class="strip-icon">💳</span> Cash, Card &amp; Venmo Accepted</div>
+				</div>
+			</section>
+
+			<section class="section" id="about">
+				<div class="wrap about-grid">
+					<div class="about-media">
+						<Image src={huskyPhoto} alt="A husky being gently brushed during a grooming session" width={900} height={1200} />
+					</div>
+					<div class="about-copy">
+						<p class="eyebrow">About Us</p>
+						<h2>Grooming that feels like home</h2>
+						<p>
+							Katy's Pampered Paws is a local grooming salon serving Seneca, SC and the
+							surrounding Upstate. Every appointment is handled with patience and care, whether
+							your pup needs a quick bath or a full breed-standard cut, or your cat is due for a
+							sanitary trim.
+						</p>
+						<p>
+							We keep our schedule appointment-based so every pet gets unhurried, one-on-one
+							attention &mdash; no cages, no rush, just a calmer, better-looking pet at pickup.
+						</p>
+						<ul class="check-list">
+							<li>Breed-specific cuts for poodles, doodles, and beyond</li>
+							<li>Gentle handling for anxious or senior pets</li>
+							<li>Cat baths, trims, and nail care</li>
+							<li>De-shedding, flea &amp; tick, and medicated treatments</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="section section-muted" id="services">
+				<div class="wrap">
+					<div class="section-head">
+						<p class="eyebrow">Services &amp; Pricing</p>
+						<h2>Simple, transparent pricing</h2>
+						<p class="section-lede">
+							Pricing is based on your pet's weight and coat &mdash; find your pet's category
+							below. All services are subject to price changes depending on a pet's behavior
+							and/or condition of coat.
+						</p>
+					</div>
+
+					<div class="pricing-grid">
+						{dogPricing.map((category) => (
+							<div class="price-card">
+								<h3>{category.title}</h3>
+								{category.tiers.map((tier) => (
+									<div class="price-tier">
+										<div class="price-tier-head">
+											<span class="price-tier-name">{tier.name}</span>
+											<span class="price-tier-note">{tier.note}</span>
+										</div>
+										<table>
+											<tbody>
+												{tier.prices.map(([label, price]) => (
+													<tr>
+														<td>{label}</td>
+														<td class="price">{price}</td>
+													</tr>
+												))}
+											</tbody>
+										</table>
+									</div>
+								))}
+							</div>
+						))}
+
+						<div class="price-card">
+							<h3>Cats</h3>
+							<div class="price-tier">
+								<table>
+									<tbody>
+										{catPricing.map(([name, note, price]) => (
+											<tr>
+												<td>
+													{name}
+													{note && <span class="price-tier-note block">{note}</span>}
+												</td>
+												<td class="price">{price}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+
+						<div class="price-card">
+							<h3>Add Ons</h3>
+							{addOns.map((group) => (
+								<div class="price-tier">
+									<div class="price-tier-head">
+										<span class="price-tier-name">{group.title}</span>
+									</div>
+									<table>
+										<tbody>
+											{group.items.map(([label, price]) => (
+												<tr>
+													<td>{label}</td>
+													<td class="price">{price}</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</div>
+							))}
+						</div>
+					</div>
+
+					<div class="payments">
+						<span class="payments-label">Payments accepted:</span>
+						<div class="payments-badges">
+							{payments.map((method) => (
+								<span class="badge">{method}</span>
+							))}
+						</div>
+						<span class="payments-note">3% fee applies to card payments</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="gallery">
+				<div class="wrap">
+					<div class="section-head">
+						<p class="eyebrow">Gallery</p>
+						<h2>Fresh cuts &amp; happy faces</h2>
+					</div>
+					<div class="gallery-grid">
+						{gallery.map((photo) => (
+							<div class="gallery-item">
+								<Image src={photo.src} alt={photo.alt} width={700} height={700} />
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="cta-band">
+				<div class="wrap cta-inner">
+					<h2>Ready to pamper your pup?</h2>
+					<p>Give us a call or send a message to find a time that works for you and your pet.</p>
+					<div class="hero-actions">
+						<a class="btn btn-accent btn-lg" href={phoneHref}>{phoneDisplay}</a>
+						<a class="btn btn-outline-light btn-lg" href={facebookHref} target="_blank" rel="noopener noreferrer">
+							Message on Facebook
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="contact">
+				<div class="wrap contact-grid">
+					<div class="contact-copy">
+						<p class="eyebrow">Contact</p>
+						<h2>Find us in Seneca, SC</h2>
+						<dl class="contact-list">
+							<div>
+								<dt>Phone</dt>
+								<dd><a href={phoneHref}>{phoneDisplay}</a></dd>
+							</div>
+							<div>
+								<dt>Facebook</dt>
+								<dd>
+									<a href={facebookHref} target="_blank" rel="noopener noreferrer">
+										facebook.com/KatysPamperedPaws
+									</a>
+								</dd>
+							</div>
+							<div>
+								<dt>Service Area</dt>
+								<dd>Seneca, SC &amp; the surrounding Upstate</dd>
+							</div>
+						</dl>
+					</div>
+					<div class="contact-map">
+						<iframe
+							title="Map of Seneca, SC"
+							loading="lazy"
+							src="https://www.google.com/maps?q=Seneca,+SC&output=embed"
+							referrerpolicy="no-referrer-when-downgrade"
+						></iframe>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<a class="brand" href="#top">
+					<Image src={logo} alt="Katy's Pampered Paws logo" width={36} height={36} class="brand-mark" />
+					<span class="brand-name">Katy's Pampered Paws</span>
+				</a>
+				<p class="footer-tagline">Gentle, professional pet grooming in Seneca, SC.</p>
+				<div class="footer-links">
+					<a href={phoneHref}>{phoneDisplay}</a>
+					<a href={facebookHref} target="_blank" rel="noopener noreferrer">Facebook</a>
+				</div>
+				<p class="footer-copy">&copy; {year} Katy's Pampered Paws. All rights reserved.</p>
+			</div>
+		</footer>
+
+		<script>
+			const navToggle = document.getElementById('nav-toggle') as HTMLInputElement | null;
+			document.querySelectorAll('.site-nav a').forEach((link) => {
+				link.addEventListener('click', () => {
+					if (navToggle) navToggle.checked = false;
+				});
+			});
+		</script>
 	</body>
 </html>
+
+<style is:global>
+	:root {
+		--white: #ffffff;
+		--slate-50: #f6f8fb;
+		--slate-100: #eef2f7;
+		--slate-200: #dbe3ee;
+		--slate-300: #b9c6da;
+		--slate-400: #90a1bd;
+		--slate-500: #66799a;
+		--slate-600: #4a5a76;
+		--slate-700: #384a63;
+		--navy-700: #34415c;
+		--navy-800: #263047;
+		--navy-900: #1a2233;
+		--accent: #ef8b6f;
+		--accent-dark: #dd7454;
+		--accent-light: #fbe4dc;
+		--radius-lg: 20px;
+		--radius-md: 14px;
+		--radius-sm: 10px;
+		--shadow-sm: 0 1px 2px rgba(26, 34, 51, 0.06);
+		--shadow-md: 0 8px 24px rgba(38, 48, 71, 0.08);
+		--shadow-lg: 0 20px 48px rgba(38, 48, 71, 0.14);
+		--font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+		--font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		background: var(--white);
+		color: var(--navy-800);
+		font-family: var(--font-body);
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-heading);
+		color: var(--navy-900);
+		line-height: 1.15;
+		margin: 0 0 0.5em;
+		letter-spacing: -0.01em;
+	}
+
+	p {
+		margin: 0 0 1em;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	img {
+		max-width: 100%;
+		display: block;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		background: var(--navy-900);
+		color: var(--white);
+		padding: 0.75em 1.25em;
+		border-radius: var(--radius-sm);
+		z-index: 100;
+	}
+
+	.skip-link:focus {
+		left: 1rem;
+		top: 1rem;
+	}
+
+	.wrap {
+		max-width: 1160px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--accent-dark);
+		margin: 0 0 0.75rem;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4em;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: 999px;
+		border: 1px solid transparent;
+		padding: 0.75em 1.6em;
+		transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+		cursor: pointer;
+	}
+
+	.btn:hover {
+		transform: translateY(-1px);
+	}
+
+	.btn-sm {
+		padding: 0.55em 1.2em;
+		font-size: 0.9rem;
+	}
+
+	.btn-lg {
+		padding: 0.9em 2em;
+		font-size: 1.02rem;
+	}
+
+	.btn-primary {
+		background: var(--navy-900);
+		color: var(--white);
+	}
+
+	.btn-primary:hover {
+		background: var(--navy-800);
+	}
+
+	.btn-accent {
+		background: var(--accent);
+		color: var(--white);
+		box-shadow: var(--shadow-md);
+	}
+
+	.btn-accent:hover {
+		background: var(--accent-dark);
+	}
+
+	.btn-ghost {
+		background: transparent;
+		color: var(--navy-800);
+		border-color: var(--slate-300);
+	}
+
+	.btn-ghost:hover {
+		background: var(--slate-50);
+	}
+
+	.btn-outline-light {
+		background: transparent;
+		color: var(--white);
+		border-color: rgba(255, 255, 255, 0.5);
+	}
+
+	.btn-outline-light:hover {
+		background: rgba(255, 255, 255, 0.12);
+	}
+
+	/* Header */
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: rgba(255, 255, 255, 0.85);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--slate-100);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 0.85rem;
+		padding-bottom: 0.85rem;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		text-decoration: none;
+	}
+
+	.brand-mark {
+		border-radius: 10px;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.brand-name {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.05rem;
+		color: var(--navy-900);
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: 1.75rem;
+	}
+
+	.site-nav a:not(.btn) {
+		text-decoration: none;
+		font-weight: 500;
+		color: var(--slate-600);
+		font-size: 0.95rem;
+	}
+
+	.site-nav a:not(.btn):hover {
+		color: var(--navy-900);
+	}
+
+	.nav-toggle-input {
+		display: none;
+	}
+
+	.nav-toggle {
+		display: none;
+		flex-direction: column;
+		gap: 5px;
+		cursor: pointer;
+		padding: 0.4rem;
+	}
+
+	.nav-toggle span {
+		width: 24px;
+		height: 2px;
+		background: var(--navy-900);
+		border-radius: 2px;
+	}
+
+	/* Hero */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		color: var(--white);
+	}
+
+	.hero-media {
+		position: absolute;
+		inset: 0;
+	}
+
+	.hero-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(115deg, rgba(26, 34, 51, 0.88) 0%, rgba(52, 65, 92, 0.72) 45%, rgba(90, 108, 140, 0.45) 100%);
+	}
+
+	.hero-content {
+		position: relative;
+		padding: 7rem 1.5rem 6rem;
+		max-width: 760px;
+	}
+
+	.hero .eyebrow {
+		color: var(--slate-200);
+	}
+
+	.hero h1 {
+		color: var(--white);
+		font-size: clamp(2.2rem, 5vw, 3.4rem);
+	}
+
+	.hero-lede {
+		font-size: 1.1rem;
+		color: var(--slate-100);
+		max-width: 560px;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 1.75rem;
+	}
+
+	/* Strip */
+	.strip {
+		background: var(--navy-900);
+		color: var(--slate-100);
+	}
+
+	.strip-inner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+		justify-content: space-between;
+		padding: 1.1rem 1.5rem;
+		font-size: 0.92rem;
+		font-weight: 500;
+	}
+
+	.strip-item {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		white-space: nowrap;
+	}
+
+	/* Sections */
+	.section {
+		padding: 5.5rem 0;
+	}
+
+	.section-muted {
+		background: var(--slate-50);
+	}
+
+	.section-head {
+		max-width: 640px;
+		margin-bottom: 3rem;
+	}
+
+	.section-lede {
+		color: var(--slate-600);
+		font-size: 1.05rem;
+	}
+
+	/* About */
+	.about-grid {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: 3.5rem;
+		align-items: center;
+	}
+
+	.about-media {
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-lg);
+	}
+
+	.about-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		aspect-ratio: 3 / 4;
+	}
+
+	.about-copy h2 {
+		font-size: clamp(1.8rem, 3vw, 2.3rem);
+	}
+
+	.about-copy p {
+		color: var(--slate-600);
+	}
+
+	.check-list {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+		display: grid;
+		gap: 0.65rem;
+	}
+
+	.check-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.65em;
+		color: var(--navy-800);
+		font-weight: 500;
+	}
+
+	.check-list li::before {
+		content: '';
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+		margin-top: 0.15em;
+		border-radius: 50%;
+		background: var(--accent-light);
+		border: 1.5px solid var(--accent);
+	}
+
+	/* Pricing */
+	.pricing-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.price-card {
+		background: var(--white);
+		border: 1px solid var(--slate-200);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.price-card h3 {
+		font-size: 1.2rem;
+		margin-bottom: 1.1rem;
+		color: var(--navy-900);
+	}
+
+	.price-tier + .price-tier {
+		margin-top: 1.4rem;
+		padding-top: 1.4rem;
+		border-top: 1px dashed var(--slate-200);
+	}
+
+	.price-tier-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.price-tier-name {
+		font-weight: 700;
+		color: var(--navy-800);
+		font-family: var(--font-heading);
+	}
+
+	.price-tier-note {
+		font-size: 0.8rem;
+		color: var(--slate-500);
+	}
+
+	.price-tier-note.block {
+		display: block;
+		margin-top: 0.15rem;
+		font-weight: 400;
+	}
+
+	.price-card table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.92rem;
+	}
+
+	.price-card td {
+		padding: 0.4rem 0;
+		color: var(--slate-600);
+		border-bottom: 1px solid var(--slate-100);
+	}
+
+	.price-card tr:last-child td {
+		border-bottom: none;
+	}
+
+	.price-card td.price {
+		text-align: right;
+		font-weight: 700;
+		color: var(--navy-900);
+		white-space: nowrap;
+	}
+
+	.payments {
+		margin-top: 3rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 1.5rem;
+		background: var(--white);
+		border: 1px solid var(--slate-200);
+		border-radius: var(--radius-md);
+	}
+
+	.payments-label {
+		font-weight: 600;
+		color: var(--navy-800);
+	}
+
+	.payments-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.badge {
+		background: var(--slate-100);
+		color: var(--navy-700);
+		font-size: 0.82rem;
+		font-weight: 600;
+		padding: 0.35em 0.9em;
+		border-radius: 999px;
+	}
+
+	.payments-note {
+		margin-left: auto;
+		font-size: 0.82rem;
+		color: var(--slate-500);
+		font-style: italic;
+	}
+
+	/* Gallery */
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.gallery-item {
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.gallery-item img {
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		transition: transform 0.35s ease;
+	}
+
+	.gallery-item:hover img {
+		transform: scale(1.06);
+	}
+
+	/* CTA band */
+	.cta-band {
+		background: linear-gradient(120deg, var(--navy-900), var(--navy-700));
+		color: var(--white);
+	}
+
+	.cta-inner {
+		padding: 4.5rem 1.5rem;
+		text-align: center;
+	}
+
+	.cta-inner h2 {
+		color: var(--white);
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+	}
+
+	.cta-inner p {
+		color: var(--slate-200);
+		max-width: 480px;
+		margin: 0 auto 1rem;
+	}
+
+	.cta-inner .hero-actions {
+		justify-content: center;
+	}
+
+	/* Contact */
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.contact-copy h2 {
+		font-size: clamp(1.8rem, 3vw, 2.3rem);
+	}
+
+	.contact-list {
+		margin: 1.75rem 0 0;
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.contact-list dt {
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--slate-500);
+		font-weight: 600;
+	}
+
+	.contact-list dd {
+		margin: 0.2rem 0 0;
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--navy-900);
+	}
+
+	.contact-list a {
+		text-decoration: none;
+	}
+
+	.contact-list a:hover {
+		color: var(--accent-dark);
+	}
+
+	.contact-map {
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-lg);
+		aspect-ratio: 4 / 3;
+	}
+
+	.contact-map iframe {
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	/* Footer */
+	.site-footer {
+		background: var(--slate-50);
+		border-top: 1px solid var(--slate-200);
+	}
+
+	.footer-inner {
+		padding: 3rem 1.5rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 0.75rem;
+	}
+
+	.footer-tagline {
+		color: var(--slate-600);
+		margin: 0;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 1.5rem;
+		font-weight: 600;
+	}
+
+	.footer-links a {
+		text-decoration: none;
+	}
+
+	.footer-links a:hover {
+		color: var(--accent-dark);
+	}
+
+	.footer-copy {
+		color: var(--slate-500);
+		font-size: 0.85rem;
+		margin: 0.5rem 0 0;
+	}
+
+	/* Responsive */
+	@media (max-width: 860px) {
+		.about-grid,
+		.contact-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.about-media img {
+			aspect-ratio: 16 / 9;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.nav-toggle {
+			display: flex;
+		}
+
+		.site-nav {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			background: var(--white);
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 1.25rem 1.5rem 1.75rem;
+			gap: 1rem;
+			border-bottom: 1px solid var(--slate-100);
+			box-shadow: var(--shadow-md);
+			display: none;
+		}
+
+		.nav-toggle-input:checked ~ .site-nav {
+			display: flex;
+		}
+
+		.site-nav .btn {
+			width: 100%;
+			text-align: center;
+		}
+
+		.strip-inner {
+			justify-content: flex-start;
+		}
+
+		.payments-note {
+			margin-left: 0;
+		}
+	}
+</style>
